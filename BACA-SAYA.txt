@@ -1,0 +1,19 @@
+GAME ULAR TANGGA - PETUALANGAN DI BAGHDAD (SKI Daulah Abbasiyah, Kelas VIII MTs)
+
+ISI PAKET
+- index.html          : game lengkap (HTML, CSS, JavaScript dalam satu file)
+- manifest.webmanifest, sw.js, icon-192.png, icon-512.png, icon.svg : agar bisa dipasang sebagai aplikasi dan jalan offline
+
+CARA MEMBUKA TANPA INTERNET
+Klik dua kali index.html (Windows) atau buka lewat Chrome (Android). Game langsung jalan.
+
+CARA MEMPUBLIKASIKAN (pilih salah satu)
+1. Netlify Drop: buka app.netlify.com/drop, seret SELURUH folder ini. Anda langsung mendapat link https.
+2. GitHub Pages: buat repository publik, unggah semua file, lalu Settings > Pages > Deploy from branch (main, folder root).
+3. Hosting sekolah/kampus: unggah semua file ke satu folder di server (harus https agar bisa dipasang sebagai aplikasi).
+
+SETELAH TAYANG
+- Android (Chrome): menu titik tiga > Instal aplikasi / Tambahkan ke layar utama.
+- Windows (Chrome/Edge): ikon instal di kolom alamat, atau menu > Aplikasi > Instal.
+- Genially: tempel link game lewat fitur Embed / Iframe, atau pasang tombol dengan tautan ke game.
+Catatan: pastikan seluruh file diunggah dalam satu folder yang sama.
