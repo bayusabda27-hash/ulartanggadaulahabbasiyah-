@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ular Tangga Petualangan di Baghdad</title>
+<meta name="claude:search" content="Game ular tangga edukasi 3D berwarna untuk pelajaran SKI materi Daulah Abbasiyah kelas VIII MTs. Pilih 2 sampai 4 pemain, lempar dadu, jawab 40 soal pilihan ganda, naik tangga dan hindari ular di papan 100 kotak bertema kota Baghdad.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e4a55">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--sky1:#0e4a55;--sky2:#14111f;--card:#fbf1d4;--ink:#2a1a08;--mut:#7a6238;--line:#e2cd8f;--gold:#d4a017;--ok:#2e9e57;--bad:#d9382f;--bd:#0e5a63;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#08242b;--sky2:#0a0910;--card:#2b2417;--ink:#fbf1d4;--mut:#cdbb8c;--line:#5a4a22}}
+:root[data-theme="dark"]{--sky1:#08242b;--sky2:#0a0910;--card:#2b2417;--ink:#fbf1d4;--mut:#cdbb8c;--line:#5a4a22}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}button,.oc{touch-action:manipulation}
+html,body{margin:0;overflow-x:hidden}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23d4a017' stroke-opacity='.25' stroke-width='1.2'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,var(--sky1),var(--sky2));background-attachment:fixed;line-height:1.4;min-height:100vh}
+.page{display:none;padding:12px}.page.on{display:block}
+.wrap{max-width:780px;margin:0 auto}
+h1,h2{font-family:Georgia,'Palatino Linotype',serif;font-weight:900;margin:0;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.title{font-family:Georgia,'Palatino Linotype',serif;font-weight:900;font-size:clamp(1.6rem,6vw,2.8rem);color:#ffe08a;-webkit-text-stroke:2px #0b3b44;paint-order:stroke fill;text-shadow:0 1px 0 #0b3b44,0 2px 0 #0b3b44,0 3px 0 #0b3b44,0 4px 0 #0b3b44,0 5px 0 #0b3b44,0 6px 0 #0b3b44,0 12px 14px rgba(0,0,0,.55);margin:6px 0}
+h2{font-size:1.5rem;color:#ffe08a;-webkit-text-stroke:1.5px #0b3b44;paint-order:stroke fill}
+.btn{display:block;width:100%;max-width:340px;margin:10px auto;padding:14px 18px;border:0;border-bottom:6px solid rgba(0,0,0,.28);border-radius:16px;font:800 1.05rem "Trebuchet MS",sans-serif;color:#fff;cursor:pointer;background:linear-gradient(#f2c14e,#c58a12);box-shadow:0 6px 12px rgba(0,0,0,.25);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(3px);border-bottom-width:3px}
+.btn:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
+.btn.b{background:linear-gradient(#26a69a,#00695c)}.btn.g{background:linear-gradient(#81c784,#2e7d32)}.btn.r{background:linear-gradient(#ef5350,#b71c1c)}.btn.p{background:linear-gradient(#b0415a,#6d1a2e)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.row .btn{flex:1 1 140px;margin:6px 0}
+.panel{background:var(--card);border:3px solid var(--gold);border-radius:28px 28px 14px 14px;padding:14px;margin:10px 0;box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 0 0 4px var(--card),inset 0 0 0 5.5px var(--bd)}
+.panel ol{margin:6px 0;padding-left:22px}.panel li{margin:6px 0}
+#sky{width:100%;max-height:230px;display:block}
+.opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.oc{flex:1 1 90px;max-width:160px;padding:14px 6px;text-align:center;border-radius:16px;border:3px solid var(--bd);background:var(--card);cursor:pointer;font-weight:800;box-shadow:0 5px 0 rgba(5,40,48,.5);color:var(--ink)}
+.oc b{font-size:2rem;display:block;color:var(--bd)}.oc.on{background:#ffe08a;border-color:var(--gold);transform:translateY(-3px)}
+.nm{display:flex;flex-direction:column;gap:4px;border:3px solid;border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--card);font-weight:700;font-size:.85rem}
+.nm input{font:700 1rem "Trebuchet MS",sans-serif;padding:8px;border:2px solid var(--line);border-radius:8px;background:#fff;color:#2b1b4a;width:100%}
+#cards{display:flex;gap:8px;flex-wrap:wrap}
+.pc{flex:1 1 22%;min-width:130px;display:flex;gap:8px;align-items:center;padding:8px;border-radius:14px;background:var(--card);border:3px solid var(--c);box-shadow:0 4px 0 var(--c);position:relative}
+.pc .ic{font-size:1.6rem;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--c);flex:none}
+.pn{font-weight:800;font-size:.95rem;word-break:break-word}.pc small{color:var(--mut)}
+.pc.on{transform:translateY(-3px) scale(1.03);background:#fff2c2;color:#2b1b4a;animation:pu 1.2s infinite}.pc.on small{color:#6a5a8a}
+.pc.on::after{content:"▶ GILIRAN";position:absolute;top:-10px;right:6px;background:var(--gold);color:#fff;font-size:.6rem;font-weight:800;padding:2px 6px;border-radius:8px}
+@keyframes pu{50%{box-shadow:0 4px 0 var(--c),0 0 16px 4px var(--gold)}}
+#stage{perspective:1100px;perspective-origin:50% 115%;margin:-1% 0 -3%;padding:0 10px}
+#board{position:relative;width:min(100%,72vh);min-width:280px;aspect-ratio:1;margin:12px auto;border:9px solid #d4a017;border-radius:16px;box-shadow:0 0 0 4px #0b3b44,0 3px 0 4px #08343c,0 6px 0 4px #08343c,0 9px 0 4px #08343c,0 12px 0 4px #08343c,0 16px 0 4px #08343c,0 32px 30px rgba(0,0,0,.55);background:#fff;transition:transform .5s}
+#board.d3{transform:rotateX(30deg);transform-origin:50% 58%}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;background:#08343c;border-radius:7px;overflow:hidden;width:100%;height:100%}
+#grid div{border-radius:5px;display:flex;align-items:flex-start;justify-content:flex-start;padding:2px 3px;font:800 clamp(8px,2.4vw,15px) "Arial Black",sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35)}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+.tok{transition:transform .26s ease}.pw{transform-box:fill-box;transform-origin:50% 100%}#board.d3 .pw{transform:scaleY(1.2)}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#dice{width:74px;height:74px;perspective:320px;flex:none;margin:12px 14px 6px 12px}
+#cube{width:74px;height:74px;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1);transform:rotateX(-20deg) rotateY(-28deg)}
+.cf{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#e6d9b5);border:2px solid #2a1a08;border-radius:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;gap:1px;backface-visibility:hidden}
+.cf i{border-radius:50%;margin:auto;width:11px;height:11px;background:#2a1a08;box-shadow:inset 0 2px 2px rgba(255,255,255,.35)}.cf.f1 i{background:#c62828}
+.f1{transform:translateZ(37px)}.f6{transform:rotateY(180deg) translateZ(37px)}.f3{transform:rotateY(90deg) translateZ(37px)}.f4{transform:rotateY(-90deg) translateZ(37px)}.f2{transform:rotateX(90deg) translateZ(37px)}.f5{transform:rotateX(-90deg) translateZ(37px)}
+
+.ctl .info{flex:1 1 160px;font-weight:800}
+.ctl .info small{display:block;color:var(--mut);font-weight:600;min-height:2.6em}
+.ctl .btns{display:flex;gap:8px;flex-wrap:wrap;width:100%}.ctl .btns .btn{flex:1 1 110px;max-width:none;margin:4px 0;padding:11px}
+#qp{border-color:var(--gold)}#qp .hd{text-align:center;font:900 1.15rem "Arial Black",sans-serif;color:var(--bd)}
+#qp .mt{text-align:center;color:var(--mut);font-size:.85rem;margin:2px 0 8px}
+#qp .q{font-weight:800;font-size:1.05rem;margin:8px 0}
+.op{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:14px;border:3px solid var(--bd);background:var(--card);color:var(--ink);font:700 .98rem "Trebuchet MS",sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(5,40,48,.5)}
+.op i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--bd);color:#fff;display:grid;place-items:center}
+.op.ok{background:#c8f2d4;border-color:var(--ok);color:#124d27}.op.bad{background:#ffd3cf;border-color:var(--bad);color:#6b1510}
+#fb{font-weight:700;margin:8px 0}
+.modal{position:fixed;inset:0;background:rgba(20,10,50,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal.on{display:flex}
+.box{background:var(--card);border:4px solid var(--bd);border-radius:20px;padding:16px;max-width:460px;width:100%;max-height:85vh;overflow:auto}
+.bar{height:10px;border-radius:6px;background:var(--line);margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%}
+.trophy{font-size:6rem;text-align:center;animation:bn 1s infinite alternate}@keyframes bn{to{transform:translateY(-12px)}}
+.big{text-align:center;font:900 1.8rem "Arial Black",sans-serif;color:#fff;-webkit-text-stroke:1.5px #0b3b44;paint-order:stroke fill;word-break:break-word}
+.ar{font-family:"Amiri","Traditional Arabic","Scheherazade New","Noto Naskh Arabic",serif;font-size:2.3rem;color:#ffd978;text-align:center;text-shadow:0 3px 0 #0b3b44;line-height:1.5}
+.orn{text-align:center;color:#ffd978;letter-spacing:.5em;margin:2px 0 6px;text-shadow:0 2px 0 #0b3b44}
+.ban{text-align:center;font:900 1rem Georgia,serif;color:#ffe08a;background:linear-gradient(90deg,transparent,rgba(11,59,68,.85),transparent);padding:4px;margin-bottom:8px;border-top:2px solid #d4a017;border-bottom:2px solid #d4a017}
+#sky{border-radius:20px 20px 8px 8px;border:3px solid #d4a017;box-shadow:0 6px 0 #0b3b44}
+#board::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23d4a017' stroke-opacity='.25' stroke-width='1.2'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E");background-size:20% 20%;opacity:.8;border-radius:7px}
+.frame{margin-top:4px;border:5px solid #d4a017;border-radius:80px 80px 18px 18px;overflow:hidden;background:#050818;box-shadow:0 0 0 4px #0b3b44,0 7px 0 4px #08343c,0 20px 30px rgba(0,0,0,.5)}
+#scene{display:block;width:100%;height:auto}
+#scene .tw{animation:tw 2.4s ease-in-out infinite alternate}#scene .tw2{animation-delay:1.2s}
+#scene .sw{animation:sw 3.2s ease-in-out infinite alternate}#scene .sw2{animation-delay:1.1s}
+#scene .dr{animation:dr 9s ease-in-out infinite alternate}#scene .dr2{animation:dr3 12s ease-in-out infinite alternate}@keyframes dr3{to{transform:translateX(12px)}}
+#scene .fl{animation:fl 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}#scene .fl2{animation-delay:.7s}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes dr{to{transform:translateX(34px)}}
+@keyframes fl{from{transform:skewY(-6deg) scaleX(.92)}to{transform:skewY(6deg) scaleX(1.05)}}
+.cart{position:relative;margin:24px auto 0;padding:14px 12px 12px;text-align:center;background:linear-gradient(rgba(8,16,44,.86),rgba(5,40,48,.86));border:3px solid #d4a017;border-radius:22px;box-shadow:inset 0 0 0 4px rgba(8,16,44,.95),inset 0 0 0 5.5px #d4a017,0 8px 0 rgba(0,0,0,.35)}
+.cart::before{content:"❖";position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#0e4a55;border-radius:50%;color:#ffd978;padding:0 8px;font-size:1.5rem;line-height:1.2}
+.cart .ar{font-size:clamp(2rem,8vw,3rem)}.cart .title{margin:0}
+.sub2{color:#ffe9a0;font-weight:800;font-size:.92rem;margin-top:2px}
+.mih{position:relative;max-width:400px;margin:24px auto 0;padding:66px 20px 12px;border:4px solid #d4a017;border-radius:200px 200px 18px 18px/120px 120px 18px 18px;background:radial-gradient(circle at 50% 0,rgba(255,217,120,.28),transparent 62%),linear-gradient(#0e4a55,#08242b);box-shadow:inset 0 0 0 5px #08242b,inset 0 0 0 7px rgba(212,160,23,.75),0 8px 0 #08343c,0 16px 24px rgba(0,0,0,.45)}
+.lamp{position:absolute;top:14px;left:50%;margin-left:-.8rem;font-size:1.6rem;transform-origin:50% -14px;animation:sw 3s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #ffd978)}
+.tl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.tl span{flex:1 1 100px;max-width:160px;text-align:center;font-size:.72rem;color:#ffe9a0;background:rgba(8,16,44,.7);border:2px solid #d4a017;border-radius:12px 12px 4px 4px;padding:6px 4px}
+.tl b{display:block;font:900 1.1rem Georgia,serif;color:#fff}
+@media (prefers-reduced-motion:reduce){#scene *,.lamp{animation:none!important}}
+@media (max-width:480px){.pc{flex:1 1 45%}}
+@media (min-width:1100px){.wrap{max-width:900px}}
+</style>
+</head>
+<body>
+
+<div id="menu" class="page on"><div class="wrap">
+<div class="frame"><svg id="scene" viewBox="0 0 400 250" aria-hidden="true">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050818"/><stop offset=".45" stop-color="#1b2a63"/><stop offset=".78" stop-color="#7a4a7a"/><stop offset="1" stop-color="#f2a03d"/></linearGradient>
+<linearGradient id="dm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe0cf"/><stop offset=".55" stop-color="#1b8f8f"/><stop offset="1" stop-color="#0b4f5a"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#d4a017"/></linearGradient>
+<linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9822f"/><stop offset=".25" stop-color="#1a5a73"/><stop offset="1" stop-color="#062b3d"/></linearGradient>
+<linearGradient id="ln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#f08a1a"/></linearGradient>
+<linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d4a66"/><stop offset="1" stop-color="#0f2a42"/></linearGradient>
+<radialGradient id="mg"><stop offset="0" stop-color="#fff4c2" stop-opacity=".85"/><stop offset="1" stop-color="#fff4c2" stop-opacity="0"/></radialGradient>
+<clipPath id="rc"><rect x="0" y="205" width="400" height="45"/></clipPath>
+</defs>
+<rect width="400" height="250" fill="url(#sk)"/>
+<circle cx="290" cy="58" r="48" fill="url(#mg)"/><path d="M290 34a24 24 0 1 0 15 42a19 19 0 1 1 -15 -42z" fill="#ffe9a0"/>
+<g class="tw" fill="#fff4c2"><circle cx="30" cy="40" r="1.4"/><circle cx="96" cy="22" r="1.2"/><circle cx="150" cy="48" r="1.5"/><circle cx="210" cy="20" r="1.2"/><circle cx="250" cy="44" r="1.3"/><circle cx="372" cy="36" r="1.4"/></g>
+<g class="tw tw2" fill="#ffe9a0"><path d="M60 70l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M178 34l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z"/><path d="M340 96l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z"/><circle cx="128" cy="80" r="1.2"/><circle cx="232" cy="74" r="1.3"/></g>
+<g fill="#1a1d4a" opacity=".92"><rect x="0" y="176" width="400" height="30"/><path d="M80 176a9 9 0 0 1 18 0zM318 176a11 11 0 0 1 22 0zM200 176a8 8 0 0 1 16 0z"/><rect x="62" y="150" width="4" height="26"/><rect x="352" y="146" width="4" height="30"/></g>
+<g id="pal">
+<g fill="#c99a4b"><rect x="22" y="185" width="40" height="20"/><polygon points="26,185 58,185 54,152 30,152"/><polygon points="30,152 54,152 51,124 33,124"/><polygon points="33,124 51,124 48,100 36,100"/><polygon points="36,100 48,100 46,82 38,82"/></g>
+<g fill="#e8c27a" opacity=".55"><polygon points="26,185 40,185 38,152 30,152"/><polygon points="30,152 40,152 38,124 33,124"/><polygon points="33,124 40,124 38,100 36,100"/></g>
+<path d="M26 180Q42 172 58 178M29 150Q42 143 55 148M32 122Q42 116 52 120M35 98Q42 94 49 97" stroke="#7a5314" stroke-width="1.6" fill="none"/>
+<rect x="38" y="70" width="8" height="12" fill="#c99a4b"/><path d="M36 70a6 6 0 0 1 12 0z" fill="url(#gd)"/><line x1="42" y1="64" x2="42" y2="56" stroke="#ffd978" stroke-width="1.4"/>
+<g><rect x="103" y="98" width="10" height="107" fill="url(#wl)"/><rect x="99" y="124" width="18" height="4" fill="url(#gd)"/><rect x="100" y="98" width="16" height="3" fill="url(#gd)"/><path d="M102 98a6 6 0 0 1 12 0z" fill="url(#dm)"/><line x1="108" y1="92" x2="108" y2="76" stroke="#ffd978" stroke-width="1.4"/><path d="M104 118v-6a4 4 0 0 1 8 0v6z" fill="#ffd978"/></g>
+<g><rect x="287" y="98" width="10" height="107" fill="url(#wl)"/><rect x="283" y="124" width="18" height="4" fill="url(#gd)"/><rect x="284" y="98" width="16" height="3" fill="url(#gd)"/><path d="M286 98a6 6 0 0 1 12 0z" fill="url(#dm)"/><line x1="292" y1="92" x2="292" y2="76" stroke="#ffd978" stroke-width="1.4"/><path d="M288 118v-6a4 4 0 0 1 8 0v6z" fill="#ffd978"/></g>
+<g class="fl"><polygon points="108,76 134,80 108,86" fill="#0a0a0f" stroke="#ffd978" stroke-width=".8"/></g><g class="fl fl2"><polygon points="292,76 318,80 292,86" fill="#0a0a0f" stroke="#ffd978" stroke-width=".8"/></g>
+<rect x="130" y="150" width="140" height="55" fill="url(#wl)" stroke="#2a6a8a" stroke-width="1"/>
+<path d="M128 150a15 15 0 0 1 30 0zM242 150a15 15 0 0 1 30 0z" fill="url(#dm)"/><rect x="141" y="128" width="1.6" height="8" fill="#ffd978"/><rect x="257" y="128" width="1.6" height="8" fill="#ffd978"/>
+<path d="M152 150C152 112 178 96 200 66C222 96 248 112 248 150z" fill="url(#dm)" stroke="#0b4f5a" stroke-width="1"/>
+<path d="M200 66C190 96 172 120 162 150M200 66C210 96 228 120 238 150M200 66V150" stroke="rgba(255,255,255,.28)" stroke-width="1" fill="none"/>
+<rect x="148" y="148" width="104" height="5" fill="url(#gd)"/>
+<line x1="200" y1="66" x2="200" y2="48" stroke="#ffd978" stroke-width="2"/><circle cx="200" cy="46" r="3" fill="#ffd978"/><path d="M200 34a6 6 0 1 0 4 11a5 5 0 1 1 -4 -11z" fill="#ffd978"/>
+<path d="M178 205V164Q178 142 200 126Q222 142 222 164V205z" fill="url(#ln)" stroke="#ffd978" stroke-width="1.6"/><path d="M187 205V168Q187 152 200 141Q213 152 213 168V205z" fill="#0b1d33"/>
+<g fill="#ffd978"><path d="M138 196v-10a4 4 0 0 1 8 0v10zM152 196v-10a4 4 0 0 1 8 0v10zM240 196v-10a4 4 0 0 1 8 0v10zM254 196v-10a4 4 0 0 1 8 0v10z"/></g>
+</g>
+<use href="#pal" transform="translate(0 410) scale(1 -1)" clip-path="url(#rc)" opacity=".2"/>
+<rect y="205" width="400" height="45" fill="url(#rv)" opacity=".82"/>
+<ellipse cx="290" cy="226" rx="26" ry="3" fill="#ffe9a0" opacity=".35"/>
+<g stroke="rgba(255,255,255,.22)" stroke-width=".8" fill="none"><path d="M0 214q8 -3 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/><path d="M8 232q8 -3 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/></g>
+<g class="dr"><path d="M150 224h56q-4 11 -15 11h-28q-9 0 -13 -11z" fill="#5d3a1a"/><line x1="176" y1="224" x2="176" y2="192" stroke="#3b2410" stroke-width="2"/><path d="M177 194L214 221L178 221z" fill="#fff3c4"/><path d="M175 202L148 221H175z" fill="#f2dd98"/></g>
+<g transform="translate(-5 76) scale(.7)"><g class="dr dr2"><path d="M150 224h56q-4 11 -15 11h-28q-9 0 -13 -11z" fill="#5d3a1a"/><line x1="176" y1="224" x2="176" y2="192" stroke="#3b2410" stroke-width="2"/><path d="M177 194L214 221L178 221z" fill="#fff3c4"/></g></g>
+<path d="M368 205q6 -34 0 -62" stroke="#4a2a10" stroke-width="4" fill="none"/><g fill="#2e7d32"><ellipse cx="352" cy="146" rx="15" ry="3.5" transform="rotate(-25 352 146)"/><ellipse cx="384" cy="146" rx="15" ry="3.5" transform="rotate(25 384 146)"/><ellipse cx="368" cy="138" rx="3.5" ry="13"/></g><g fill="#1b5e20"><ellipse cx="354" cy="152" rx="12" ry="3" transform="rotate(15 354 152)"/><ellipse cx="382" cy="152" rx="12" ry="3" transform="rotate(-15 382 152)"/></g>
+<rect x="16" y="240" width="98" height="10" fill="#6b4423"/><rect x="286" y="240" width="98" height="10" fill="#6b4423"/><path d="M30 240v10M50 240v10M70 240v10M90 240v10M300 240v10M320 240v10M340 240v10M360 240v10" stroke="#3b2410" stroke-width="1"/>
+<g><circle cx="62" cy="214" r="11" fill="#ffd9b3"/><path d="M50 210a13 10 0 0 1 24 0z" fill="#fff"/><rect x="50" y="209" width="24" height="3" fill="#d4a017"/><rect x="52" y="224" width="20" height="16" rx="6" fill="#0e5a63"/><rect x="52" y="231" width="20" height="3" fill="#d4a017"/><circle cx="58" cy="215" r="1.5" fill="#222"/><circle cx="66" cy="215" r="1.5" fill="#222"/><path d="M59 219q3 2 6 0" stroke="#a33" stroke-width="1" fill="none"/><rect x="68" y="228" width="14" height="9" rx="1.5" fill="#8e2a3c" stroke="#ffd978" stroke-width=".8"/></g>
+<g><circle cx="338" cy="214" r="11" fill="#ffd9b3"/><path d="M326 210a13 10 0 0 1 24 0z" fill="#2e7d32"/><rect x="326" y="209" width="24" height="3" fill="#d4a017"/><rect x="328" y="224" width="20" height="16" rx="6" fill="#8e2a3c"/><rect x="328" y="231" width="20" height="3" fill="#d4a017"/><circle cx="334" cy="215" r="1.5" fill="#222"/><circle cx="342" cy="215" r="1.5" fill="#222"/><path d="M335 219q3 2 6 0" stroke="#a33" stroke-width="1" fill="none"/><rect x="316" y="226" width="14" height="4" rx="2" fill="#f6e3a5" stroke="#8a5a14" stroke-width=".8"/></g>
+<g class="sw" style="transform-origin:62px 0px"><line x1="62" y1="0" x2="62" y2="22" stroke="#d4a017" stroke-width="1"/><circle cx="62" cy="38" r="17" fill="url(#mg)"/><path d="M56 22h12l3 6v14l-3 6h-12l-3 -6v-14z" fill="url(#ln)" stroke="#6a3b00" stroke-width="1"/><path d="M58 22l4 -6l4 6z" fill="url(#gd)"/><path d="M62 28v20M56 35h12" stroke="#6a3b00" stroke-width=".7"/><line x1="62" y1="48" x2="62" y2="54" stroke="#d4a017" stroke-width="1.4"/></g>
+<g class="sw sw2" style="transform-origin:352px 0px"><line x1="352" y1="0" x2="352" y2="22" stroke="#d4a017" stroke-width="1"/><circle cx="352" cy="38" r="17" fill="url(#mg)"/><path d="M346 22h12l3 6v14l-3 6h-12l-3 -6v-14z" fill="url(#ln)" stroke="#6a3b00" stroke-width="1"/><path d="M348 22l4 -6l4 6z" fill="url(#gd)"/><path d="M352 28v20M346 35h12" stroke="#6a3b00" stroke-width=".7"/><line x1="352" y1="48" x2="352" y2="54" stroke="#d4a017" stroke-width="1.4"/></g>
+</svg></div>
+<div class="cart"><div class="ar">الدَّوْلَةُ الْعَبَّاسِيَّةُ</div>
+<div class="title">🎲 Ular Tangga<br>Petualangan di Baghdad</div>
+<div class="orn">❖ ✦ ❖</div><div class="sub2">Sejarah Kebudayaan Islam · Kelas VIII MTs</div></div>
+<div class="mih"><div class="lamp">🏮</div>
+<button class="btn g" onclick="show('setup')">▶ MULAI BERMAIN</button>
+<button class="btn b" onclick="show('how')">📖 CARA BERMAIN</button>
+<button class="btn p" onclick="show('goal')">🎯 TUJUAN PERMAINAN</button></div>
+<div class="tl"><span><b>750 M</b>Abbasiyah berdiri</span><span><b>762 M</b>Baghdad dibangun</span><span><b>1258 M</b>Runtuh oleh Mongol</span></div>
+</div></div>
+
+<div id="how" class="page"><div class="wrap"><h2>📖 Cara Bermain</h2>
+<div class="panel"><ol>
+<li>Permainan dapat dimainkan oleh 2 sampai 4 orang.</li>
+<li>Pemain bergiliran melempar dadu.</li>
+<li>Setiap lemparan dadu akan memunculkan pertanyaan.</li>
+<li>Jika jawaban benar, pemain maju sesuai angka dadu.</li>
+<li>Jika jawaban salah, pemain tetap di tempat.</li>
+<li>Jika berhenti di tangga, pemain naik.</li>
+<li>Jika berhenti di ular, pemain turun.</li>
+<li>Pemain pertama yang mencapai kotak 100 menjadi pemenang.</li></ol></div>
+<button class="btn r" onclick="show('menu')">⬅ KEMBALI KE MENU</button></div></div>
+
+<div id="goal" class="page"><div class="wrap"><h2>🎯 Tujuan Permainan</h2>
+<div class="panel"><p><b>Setelah mengikuti permainan ini, peserta didik diharapkan mampu:</b></p><ol>
+<li>Mengenal sejarah berdirinya Daulah Abbasiyah.</li>
+<li>Menjelaskan perkembangan pemerintahan Daulah Abbasiyah.</li>
+<li>Mengidentifikasi pusat perkembangan ilmu pengetahuan dan peradaban Islam.</li>
+<li>Mengenal tokoh ilmuwan muslim beserta kontribusinya.</li>
+<li>Meneladani semangat belajar dan keilmuan pada masa Daulah Abbasiyah.</li></ol></div>
+<button class="btn r" onclick="show('menu')">⬅ KEMBALI KE MENU</button></div></div>
+
+<div id="setup" class="page"><div class="wrap"><h2>👥 Persiapan Pemain</h2>
+<p style="text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 0 #0b3b44">Pilih jumlah pemain</p>
+<div class="opts">
+<div class="oc" onclick="pickN(2)"><b>2</b>PEMAIN</div><div class="oc" onclick="pickN(3)"><b>3</b>PEMAIN</div><div class="oc" onclick="pickN(4)"><b>4</b>PEMAIN</div></div>
+<div id="names" style="margin-top:10px"></div>
+<button class="btn g" id="go" disabled onclick="startGame()">🚀 MULAI PERMAINAN</button>
+<button class="btn r" onclick="show('menu')">⬅ KEMBALI KE MENU</button></div></div>
+
+<div id="game" class="page"><div class="wrap">
+<div class="ban"><span class="ar" style="font-size:1.5rem">بَغْدَاد</span> · Kota Seribu Satu Ilmu</div><div id="cards"></div>
+<div id="stage"><div id="board" class="d3"><div id="grid"></div><svg id="ov" viewBox="0 0 100 100" style="overflow:visible"></svg></div></div>
+<div class="panel"><div class="ctl">
+<div id="dice"><div id="cube"></div></div>
+<div class="info"><span id="turn"></span><small id="msg"></small></div>
+<div class="btns"><button class="btn" id="rb" onclick="roll()">🎲 LEMPAR DADU</button><button class="btn b" onclick="openM('mHelp')">❓ BANTUAN</button><button class="btn p" onclick="openScore()">🏅 POSISI / SKOR</button><button class="btn g" onclick="tog3d()">🔄 3D / 2D</button></div>
+</div></div>
+<div class="panel" id="qp" hidden>
+<div class="hd">⭐ TANTANGAN PENGETAHUAN ⭐</div>
+<div class="mt" id="qm"></div><div class="q" id="qt"></div><div id="qo"></div><div id="fb"></div>
+<button class="btn g" id="nx" hidden onclick="cont()">LANJUTKAN GILIRAN ➜</button></div>
+<button class="btn r" onclick="openM('mExit')">⬅ KEMBALI KE MENU</button>
+</div></div>
+
+<div id="win" class="page"><div class="wrap"><div class="trophy">🏆</div><div class="ar">مَبْرُوك</div><h2>SELAMAT!</h2><div class="big" id="wn"></div>
+<p style="text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 0 #0b3b44">menjadi penjelajah pertama yang sampai di puncak Baghdad. 🎉 Barakallahu fiik!</p>
+<button class="btn g" onclick="show('setup')">🔁 MAIN LAGI</button>
+<button class="btn r" onclick="show('menu')">⬅ KEMBALI KE MENU</button></div></div>
+
+<div class="modal" id="mExit"><div class="box"><p style="font-weight:800">Yakin ingin keluar dari permainan? Progres permainan akan direset.</p>
+<div class="row"><button class="btn b" onclick="closeM('mExit')">BATAL</button><button class="btn r" onclick="closeM('mExit');show('menu')">YA, KELUAR</button></div></div></div>
+<div class="modal" id="mHelp"><div class="box"><h3 style="margin-top:0">❓ Bantuan</h3><ol style="padding-left:20px"><li>Tekan <b>LEMPAR DADU</b>.</li><li>Jawab pertanyaan yang muncul.</li><li>Benar: maju sesuai dadu. Salah: tetap di tempat.</li><li>Tangga ⬆️ membawa naik, ular 🐍 membawa turun.</li><li>Capai kotak 100 dengan angka dadu yang pas untuk menang.</li></ol><button class="btn g" onclick="closeM('mHelp')">MENGERTI</button></div></div>
+<div class="modal" id="mScore"><div class="box"><h3 style="margin-top:0">🏅 Posisi Pemain</h3><div id="sc"></div><b>Riwayat singkat</b><div id="hs" style="font-size:.85rem;color:var(--mut)"></div><button class="btn g" onclick="closeM('mScore')">TUTUP</button></div></div>
+
+<script>
+var LAD={3:[22,"Khalifah al-Manshur membangun Baghdad (762 M)."],8:[30,"Baitul Hikmah menjadi pusat ilmu pengetahuan."],20:[41,"Gerakan penerjemahan karya Yunani, Persia, dan India ke bahasa Arab."],28:[56,"Al-Khawarizmi mengembangkan aljabar."],44:[65,"Al-Razi menulis Al-Hawi dan memajukan ilmu kedokteran."],51:[72,"Ibnu Sina menulis Al-Qanun fi at-Tibb."],63:[83,"Ibnu Haitsam mengembangkan ilmu optika."],71:[92,"Masa keemasan Harun ar-Rasyid dan al-Ma’mun."]};
+var SNK={17:[7,"Pemberontakan dan konflik internal."],27:[5,"Wafatnya khalifah kuat memicu perebutan takhta."],48:[26,"Pemborosan dan korupsi menguras kas negara."],54:[34,"Perebutan kekuasaan di kalangan elite."],62:[19,"Dominasi militer Turki dan Buwaihiyah."],74:[53,"Perang saudara antara al-Amin dan al-Ma’mun."],88:[67,"Muncul dinasti kecil yang melepaskan diri dari Baghdad."],95:[75,"Pasukan Mongol menyerbu Baghdad (1258 M)."],98:[79,"Khalifah al-Musta’shim lemah menghadapi ancaman Mongol."]};
+var DK=["#7a1010","#0d3f75","#1b5e20","#4a148c"];var COL=["#e53935","#1e88e5","#43a047","#8e24aa"],NM=["Merah","Biru","Hijau","Ungu"],IC=["🐪","🦅","📚","🌙"];
+var CC=["#9e2a3b","#e0a526","#1e8a73","#1f5f9e","#5d3a8a"],SC=["#7cb342","#ff7043","#ab47bc","#00acc1","#f9a825","#ec407a","#5c6bc0","#26a69a","#d4e157"],SD=["#33691e","#bf360c","#6a1b9a","#006064","#e65100","#880e4f","#1a237e","#004d40","#827717"];
+/* [soal, benar, salah1, salah2, salah3, penjelasan] */
+var QS=[
+["Siapa pendiri Daulah Abbasiyah?","Abu al-Abbas as-Saffah","Muawiyah bin Abu Sufyan","Harun ar-Rasyid","Al-Ma’mun","Abu al-Abbas as-Saffah mendirikan Daulah Abbasiyah pada 750 M."],
+["Daulah Abbasiyah berdiri setelah menumbangkan dinasti…","Umayyah","Fatimiyah","Ayyubiyah","Utsmaniyah","Abbasiyah menggantikan Daulah Umayyah pada 750 M."],
+["Kota yang dibangun Khalifah al-Manshur sebagai ibu kota adalah…","Baghdad","Damaskus","Kairo","Kufah","Baghdad dibangun tahun 762 M di tepi Sungai Tigris."],
+["Masa keemasan Abbasiyah terjadi pada pemerintahan Khalifah…","Harun ar-Rasyid dan al-Ma’mun","Yazid bin Muawiyah","Abdul Malik bin Marwan","Al-Mu’tazz","Pada masa keduanya ilmu, perdagangan, dan budaya berkembang pesat."],
+["Pusat penerjemahan dan pengembangan ilmu di Baghdad bernama…","Baitul Hikmah","Darul Arqam","Al-Azhar","Cordoba","Baitul Hikmah berkembang pesat terutama pada masa al-Ma’mun."],
+["Penemu aljabar yang namanya melahirkan istilah “algoritma” adalah…","Al-Khawarizmi","Ibnu Sina","Al-Razi","Al-Farabi","Al-Khawarizmi dikenal sebagai bapak aljabar."],
+["Kitab Al-Qanun fi at-Tibb ditulis oleh…","Ibnu Sina","Ibnu Rusyd","Al-Ghazali","Ibnu Khaldun","Al-Qanun karya Ibnu Sina menjadi rujukan kedokteran berabad-abad."],
+["Ilmuwan yang menulis kitab Al-Hawi dan dikenal di Barat sebagai Rhazes adalah…","Al-Razi","Al-Kindi","Al-Biruni","Ibnu Haitsam","Al-Razi ahli kedokteran yang membedakan campak dan cacar."],
+["Daulah Abbasiyah di Baghdad runtuh akibat serangan…","Bangsa Mongol","Tentara Salib","Bangsa Romawi","Portugis","Hulagu Khan menghancurkan Baghdad tahun 1258 M."],
+["Pemimpin pasukan Mongol yang menyerbu Baghdad adalah…","Hulagu Khan","Jengis Khan","Timur Lenk","Kubilai Khan","Hulagu Khan, cucu Jengis Khan, memimpin penyerbuan 1258 M."],
+["Filsuf muslim yang dijuluki Guru Kedua setelah Aristoteles adalah…","Al-Farabi","Al-Kindi","Ibnu Sina","Al-Ghazali","Al-Farabi dijuluki al-Mu’allim ats-Tsani."],
+["Khalifah yang sangat mendukung penerjemahan dan filsafat di Baitul Hikmah adalah…","Al-Ma’mun","Al-Mutawakkil","Al-Manshur","Al-Muqtadir","Al-Ma’mun memajukan Baitul Hikmah dan ilmu rasional."],
+["Ibnu Haitsam (Alhazen) dikenal sebagai ahli bidang…","Optika","Sejarah","Tata bahasa","Fikih","Ia menulis Kitab al-Manazhir tentang optika."],
+["Salah satu faktor kemunduran Abbasiyah adalah…","Perebutan kekuasaan dan lemahnya khalifah","Pemerintahan yang terlalu kuat","Tidak adanya ilmuwan","Persatuan wilayah yang kokoh","Perebutan kekuasaan dan dominasi militer mempercepat kemunduran."],
+["Pada masa Abbasiyah, pusat pemerintahan dipindah dari Damaskus ke…","Baghdad","Madinah","Mekah","Kordoba","Pusat kekuasaan beralih ke wilayah Irak (Baghdad)."],
+["Dinasti Abbasiyah dinamai demikian karena merupakan keturunan…","Abbas bin Abdul Muthalib","Ali bin Abi Thalib","Umar bin Khattab","Abu Bakar","Abbas adalah paman Nabi Muhammad saw."],
+["Khalifah kedua Abbasiyah yang membangun kota Baghdad adalah…","Abu Ja’far al-Manshur","Abu al-Abbas as-Saffah","Harun ar-Rasyid","Al-Amin","Al-Manshur memperkuat dasar pemerintahan Abbasiyah."],
+["Pada periode awal Abbasiyah, pengaruh yang dominan dalam pemerintahan berasal dari bangsa…","Persia","Turki","Mongol","Romawi","Orang Persia banyak berperan dalam administrasi pemerintahan."],
+["Ilmuwan yang dijuluki “Filsuf Arab” dan ahli filsafat adalah…","Al-Kindi","Al-Razi","Ibnu Haitsam","Al-Khawarizmi","Al-Kindi memadukan filsafat Yunani dengan ajaran Islam."],
+["Al-Biruni dikenal sebagai ilmuwan di bidang…","Astronomi, matematika, dan geografi","Kedokteran bedah saja","Ilmu tata bahasa saja","Seni suara","Al-Biruni meneliti astronomi, matematika, dan bumi."],
+["Kitab Ihya’ Ulumuddin ditulis oleh…","Al-Ghazali","Ibnu Sina","Al-Farabi","Al-Kindi","Al-Ghazali ulama besar yang mengajar di Baghdad."],
+["Empat imam mazhab fikih berkembang pesat pada masa…","Daulah Abbasiyah","Khulafaur Rasyidin","Daulah Fatimiyah","Zaman Mongol","Masa Abbasiyah menjadi masa suburnya ilmu fikih."],
+["Kitab hadis Shahih al-Bukhari disusun oleh…","Imam Bukhari","Imam Syafi’i","Imam Malik","Imam Abu Hanifah","Imam Bukhari menyusun kitabnya pada masa Abbasiyah."],
+["Khalifah yang banyak memakai pasukan Turki dan memindahkan ibu kota ke Samarra adalah…","Al-Mu’tashim","Al-Manshur","Al-Ma’mun","Harun ar-Rasyid","Al-Mu’tashim memindahkan ibu kota ke Samarra tahun 836 M."],
+["Hunain bin Ishaq terkenal sebagai…","Penerjemah karya Yunani ke bahasa Arab","Panglima perang","Pembangun kota Baghdad","Pendiri dinasti Abbasiyah","Ia salah satu penerjemah penting di Baitul Hikmah."],
+["Ilmu tafsir, hadis, dan fikih termasuk kelompok ilmu…","Naqli","Aqli","Eksakta","Terapan","Ilmu naqli bersumber dari Al-Qur’an dan hadis."],
+["Filsafat, kedokteran, dan astronomi termasuk kelompok ilmu…","Aqli","Naqli","Tarikh","Nahwu","Ilmu aqli dikembangkan melalui akal dan penelitian."],
+["Karya ilmiah yang diterjemahkan pada masa Abbasiyah berasal dari bahasa…","Yunani, Persia, dan India","Jepang dan Cina","Latin dan Inggris","Jerman dan Rusia","Gerakan penerjemahan memperkaya ilmu pengetahuan Islam."],
+["Di dunia Barat, Ibnu Sina dikenal dengan nama…","Avicenna","Rhazes","Alhazen","Averroes","Avicenna adalah sebutan Barat untuk Ibnu Sina."],
+["Di dunia Barat, Ibnu Haitsam dikenal dengan nama…","Alhazen","Avicenna","Rhazes","Algoritmi","Alhazen adalah sebutan Barat untuk Ibnu Haitsam."],
+["Kata “algoritma” berasal dari nama ilmuwan…","Al-Khawarizmi","Al-Biruni","Al-Farabi","Al-Razi","Nama Al-Khawarizmi dilatinkan menjadi Algoritmi."],
+["Baghdad dijuluki Madinat as-Salam dan dibangun berbentuk…","Lingkaran","Persegi panjang","Segitiga","Bintang","Karena bentuknya, Baghdad dikenal sebagai Kota Bundar."],
+["Kota Baghdad berdiri di tepi sungai…","Tigris","Nil","Efrat saja di Mesir","Amazon","Baghdad terletak di tepi Sungai Tigris."],
+["Teladan yang dapat kita ambil dari kemajuan ilmu masa Abbasiyah adalah…","Semangat menuntut ilmu dan menghargai ilmuwan","Menghindari buku","Merasa cukup dengan ilmu yang ada","Hanya mengandalkan hafalan","Islam mendorong umatnya menuntut ilmu."],
+["Pembantu utama khalifah yang mengurus pemerintahan (setara perdana menteri) disebut…","Wazir","Hajib","Muazin","Qadhi saja","Jabatan wazir berkembang pada masa Abbasiyah."],
+["Madrasah Nizhamiyah di Baghdad didirikan oleh…","Nizhamul Mulk","Harun ar-Rasyid","Al-Ma’mun","Hulagu Khan","Nizhamul Mulk, wazir Seljuk, mendirikan madrasah tersebut."],
+["Daulah Abbasiyah di Baghdad berakhir pada tahun…","1258 M","750 M","1492 M","1924 M","Penyerbuan Mongol mengakhiri kekhalifahan di Baghdad."],
+["Kerugian besar akibat serangan Mongol ke Baghdad adalah hancurnya…","Perpustakaan dan karya ilmiah","Jalur perdagangan Eropa","Pelabuhan di Laut Merah","Kota Madinah","Banyak buku dibuang ke sungai dan perpustakaan musnah."],
+["Khalifah yang mulai mengumpulkan naskah ilmu dalam Khizanat al-Hikmah, cikal bakal Baitul Hikmah, adalah…","Harun ar-Rasyid","Hulagu Khan","Abu al-Abbas as-Saffah","Al-Mu’tashim","Harun ar-Rasyid merintis perpustakaan yang kemudian dikembangkan al-Ma’mun."],
+["Dinasti yang menguasai Baghdad sejak 945 M sehingga kekuasaan khalifah melemah adalah…","Buwaihiyah","Umayyah","Ayyubiyah","Mamluk","Buwaihiyah memegang kekuasaan nyata, khalifah hanya simbol."]
+];
+var P=0,pl=[],T=0,phase="",dice=0,deck=[],qn=0,cur=null,opts=[],ok=false,hist=[];
+var $=function(i){return document.getElementById(i)};
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function show(id){[].forEach.call(document.querySelectorAll(".page"),function(p){p.classList.remove("on")});$(id).classList.add("on");window.scrollTo(0,0);if(id=="setup"){P=0;$("names").innerHTML="";$("go").disabled=true;[].forEach.call(document.querySelectorAll(".oc"),function(o){o.classList.remove("on")})}}
+function openM(i){$(i).classList.add("on")}function closeM(i){$(i).classList.remove("on")}
+function pickN(n){P=n;[].forEach.call(document.querySelectorAll(".oc"),function(o,k){o.classList.toggle("on",k==n-2)});
+ var h="";for(var i=0;i<n;i++)h+='<label class="nm" style="border-color:'+COL[i]+'"><span>'+IC[i]+" Pemain "+(i+1)+" ("+NM[i]+')</span><input id="in'+i+'" maxlength="14" value="Pemain '+(i+1)+'"></label>';
+ $("names").innerHTML=h;$("go").disabled=false}
+function xy(n){var r=Math.floor((n-1)/10),c=(n-1)%10;if(r%2)c=9-c;return[c*10+5,(9-r)*10+5]}
+function build(){
+ var h="";for(var r=9;r>=0;r--)for(var c=0;c<10;c++){var n=r*10+(r%2?10-c:c+1);h+='<div style="background:linear-gradient(145deg,'+CC[(r*3+c)%5]+',rgba(0,0,0,.12) 140%),'+CC[(r*3+c)%5]+'">'+(n==100?"🕌 100":n==1?"🚩 1":n)+"</div>"}
+ $("grid").innerHTML=h;var s=drawLS();
+ s+='<defs>';for(var i=0;i<P;i++)s+='<radialGradient id="pg'+i+'" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="'+COL[i]+'"/><stop offset="1" stop-color="'+DK[i]+'"/></radialGradient>';s+='</defs>';
+ for(var i=0;i<P;i++)s+='<g class="tok" id="t'+i+'"><ellipse cx="0" cy="1" rx="3.6" ry="1.5" fill="rgba(0,0,0,.5)"/><g transform="scale(.82)"><g class="pw"><ellipse cx="0" cy="1" rx="3.4" ry="1" fill="'+DK[i]+'"/><path d="M-3.4 1 Q-2.6 -2.2 -1 -3.4 L1 -3.4 Q2.6 -2.2 3.4 1z" fill="url(#pg'+i+')" stroke="'+DK[i]+'" stroke-width=".4"/><circle cx="0" cy="-5.4" r="2.9" fill="url(#pg'+i+')" stroke="'+DK[i]+'" stroke-width=".4"/><text text-anchor="middle" y="-4.3" font-size="3.4">'+IC[i]+"</text></g></g></g>";
+ $("ov").innerHTML=s;for(var i=0;i<P;i++)place(i)}
+function place(i){var p=xy(pl[i].pos),o=[[-2.4,-2.4],[2.4,2.4],[-2.4,2.4],[2.4,-2.4]][i];$("t"+i).style.transform="translate("+(p[0]+o[0])+"px,"+(p[1]+o[1]+2.2)+"px)"}
+function cards(){var h="";pl.forEach(function(p,i){h+='<div class="pc'+(i==T?" on":"")+'" style="--c:'+COL[i]+'"><b class="ic">'+IC[i]+'</b><div><small>Pemain '+(i+1)+'</small><div class="pn">'+esc(p.name)+"</div><small>Kotak <b>"+p.pos+"</b></small></div></div>"});$("cards").innerHTML=h}
+function msg(t){$("msg").textContent=t}
+function log(t){hist.unshift(t);if(hist.length>8)hist.pop()}
+function turnUI(){cards();$("turn").textContent="Giliran: "+pl[T].name;$("rb").disabled=false;setCube(1,0)}
+function startGame(){pl=[];for(var i=0;i<P;i++)pl.push({name:($("in"+i).value||"").trim()||"Pemain "+(i+1),pos:1});
+ T=0;phase="idle";deck=[];qn=0;hist=[];$("qp").hidden=true;show("game");build();turnUI();msg("Tekan LEMPAR DADU untuk memulai.")}
+async function roll(){if(phase!="idle")return;phase="roll";$("rb").disabled=true;dice=1+Math.floor(Math.random()*6);setCube(dice,1);await wait(1000);msg(pl[T].name+" melempar dadu: "+dice);await wait(350);ask()}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function ask(){if(!deck.length)deck=shuffle(QS.map(function(_,i){return i}));cur=QS[deck.pop()];qn++;phase="ask";
+ opts=shuffle([{t:cur[1],c:1},{t:cur[2]},{t:cur[3]},{t:cur[4]}]);
+ $("qm").textContent="Pertanyaan ke-"+qn+" · Penjawab: "+pl[T].name;$("qt").textContent=cur[0];
+ var h="";opts.forEach(function(o,i){h+='<button class="op" data-i="'+i+'"><i>'+"ABCD"[i]+"</i><span>"+esc(o.t)+"</span></button>"});
+ $("qo").innerHTML=h;$("fb").textContent="";$("nx").hidden=true;$("nx").disabled=false;$("qp").hidden=false;
+ [].forEach.call(document.querySelectorAll(".op"),function(b){b.onclick=function(){answer(+b.dataset.i)}});
+ $("qp").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function answer(i){if(phase!="ask")return;phase="fb";ok=!!opts[i].c;
+ [].forEach.call(document.querySelectorAll(".op"),function(b,k){b.disabled=true;if(opts[k].c)b.classList.add("ok");else if(k==i)b.classList.add("bad")});
+ var rt=opts.filter(function(o){return o.c})[0].t;
+ $("fb").textContent=(ok?"✅ Benar! Kamu maju "+dice+" langkah. ":"❌ Belum tepat. Jawaban benar: "+rt+". Kamu tetap di tempat. ")+cur[5];
+ $("nx").hidden=false}
+async function cont(){if(phase!="fb")return;phase="move";$("nx").disabled=true;var p=pl[T];
+ if(ok){if(p.pos+dice>100){msg("Angka dadu melewati kotak 100. "+p.name+" tetap di kotak "+p.pos+".");log(p.name+": melewati 100, tetap di "+p.pos)}
+  else{var from=p.pos;for(var k=0;k<dice;k++){p.pos++;place(T);cards();await wait(260)}await wait(200);
+   var e=LAD[p.pos]||SNK[p.pos];if(e){var up=!!LAD[p.pos];msg((up?"⬆️ Naik tangga! ":"🐍 Terkena ular! ")+e[1]);await wait(700);p.pos=e[0];place(T);cards();log(p.name+": "+from+" → "+p.pos+(up?" (tangga)":" (ular)"));await wait(800)}else log(p.name+": "+from+" → "+p.pos);
+   if(p.pos==100){$("wn").textContent=p.name;$("qp").hidden=true;show("win");return}}}
+ else{msg(p.name+" menjawab salah dan tetap di kotak "+p.pos+".");log(p.name+": salah, tetap di "+p.pos)}
+ $("qp").hidden=true;T=(T+1)%P;phase="idle";turnUI();msg("Giliran "+pl[T].name+". Lempar dadu!");window.scrollTo({top:document.getElementById("cards").offsetTop,behavior:"smooth"})}
+function openScore(){var h="";pl.forEach(function(p,i){h+='<div><b style="color:'+COL[i]+'">'+IC[i]+" "+esc(p.name)+"</b> — kotak "+p.pos+(i==T?" ▶":"")+'<div class="bar"><i style="width:'+p.pos+"%;background:"+COL[i]+'"></i></div></div>'});
+ $("sc").innerHTML=h;$("hs").innerHTML=hist.length?hist.map(esc).join("<br>"):"Belum ada pergerakan.";openM("mScore")}
+function drawLS(){
+ var s="",k,i,t,f=function(v){return Math.round(v*100)/100};
+ for(k in LAD){var a=xy(+k),b=xy(LAD[k][0]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,px=-uy*2.2,py=ux*2.2;
+  var R=function(o,c,w,x){return '<line x1="'+f(a[0]+px*o+x)+'" y1="'+f(a[1]+py*o+x*1.4)+'" x2="'+f(b[0]+px*o+x)+'" y2="'+f(b[1]+py*o+x*1.4)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'};
+  s+=R(1,"rgba(0,0,0,.35)",2.4,.9)+R(-1,"rgba(0,0,0,.35)",2.4,.9)+R(1,"#4a2208",2.4,0)+R(-1,"#4a2208",2.4,0)+R(1,"#b9772e",1.6,0)+R(-1,"#b9772e",1.6,0)+R(1,"#f3c47a",.5,-.3)+R(-1,"#f3c47a",.5,-.3);
+  for(t=3;t<L-1.5;t+=3.6){var cx=a[0]+ux*t,cy=a[1]+uy*t,q=function(o,c,w,x){return '<line x1="'+f(cx+px*.95*o+x)+'" y1="'+f(cy+py*.95*o+x*1.4)+'" x2="'+f(cx-px*.95*o+x)+'" y2="'+f(cy-py*.95*o+x*1.4)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'};
+   s+=q(1,"rgba(0,0,0,.35)",1.9,.9)+q(1,"#4a2208",1.9,0)+q(1,"#d9984a",1.3,0)+q(1,"#ffd9a0",.45,-.2)}
+  [[a,1],[a,-1],[b,1],[b,-1]].forEach(function(e){s+='<circle cx="'+f(e[0][0]+px*e[1])+'" cy="'+f(e[0][1]+py*e[1])+'" r="1" fill="#d4a017" stroke="#4a2208" stroke-width=".35"/><circle cx="'+f(e[0][0]+px*e[1]-.25)+'" cy="'+f(e[0][1]+py*e[1]-.3)+'" r=".3" fill="#fff6c8"/>'})}
+ var si=0;
+ for(k in SNK){var a=xy(+k),b=xy(SNK[k][0]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.sqrt(dx*dx+dy*dy),nx=-dy/L,ny=dx/L,col=SC[si%SC.length],dk=SD[si%SD.length];si++;
+  var N=48,wv=Math.max(1.5,L/15),C=[],B=[0,6,19,31,41,48],W=[3.1,2.7,2.2,1.7,1.2];
+  for(i=0;i<=N;i++){t=i/N;var off=2.6*Math.sin(t*wv*6.2832)*Math.pow(Math.sin(Math.PI*t),.5);C.push([a[0]+dx*t+nx*off,a[1]+dy*t+ny*off])}
+  var pts=function(x,y){var r=[];for(var j=x;j<=y;j++)r.push(f(C[j][0])+","+f(C[j][1]));return r.join(" ")};
+  var wAt=function(j){for(var c=0;c<5;c++)if(j<=B[c+1])return W[c];return W[4]};
+  var lay=function(c,w,extra){var r="";for(var c0=0;c0<5;c0++)r+='<polyline points="'+pts(B[c0],B[c0+1])+'" fill="none" stroke="'+c+'" stroke-width="'+f(W[c0]+w)+'" stroke-linecap="round" stroke-linejoin="round"'+(extra||"")+'/>';return r};
+  s+=lay("rgba(0,0,0,.3)",1,' transform="translate(.9 1.3)"')+lay(dk,.9)+lay(col,0);
+  for(i=4;i<N-6;i+=3){var w=wAt(i),dark=((i-4)/3)%2==0;s+='<circle cx="'+f(C[i][0])+'" cy="'+f(C[i][1])+'" r="'+f(w*.2)+'" fill="'+(dark?dk:"#fff7c2")+'" opacity="'+(dark?.7:.85)+'"/>'}
+  var hl=[];for(i=1;i<=30;i++){var q0=C[i-1],q1=C[i+1],tx=q1[0]-q0[0],ty=q1[1]-q0[1],l=Math.sqrt(tx*tx+ty*ty)||1;hl.push(f(C[i][0]+ty/l*wAt(i)*.26)+","+f(C[i][1]-tx/l*wAt(i)*.26))}
+  s+='<polyline points="'+hl.join(" ")+'" fill="none" stroke="rgba(255,255,255,.4)" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"/>';
+  var fx=C[0][0]-C[1][0],fy=C[0][1]-C[1][1],fl=Math.sqrt(fx*fx+fy*fy)||1;fx/=fl;fy/=fl;
+  var hx=C[0][0]+fx*.5,hy=C[0][1]+fy*.5,an=Math.atan2(fy,fx)*57.296,tb=[hx+fx*2.5,hy+fy*2.5],tp=[hx+fx*3.9,hy+fy*3.9];
+  s+='<path d="M'+f(tb[0])+" "+f(tb[1])+"L"+f(tp[0])+" "+f(tp[1])+"l"+f(fx*.5-fy*.6)+" "+f(fy*.5+fx*.6)+"M"+f(tp[0])+" "+f(tp[1])+"l"+f(fx*.5+fy*.6)+" "+f(fy*.5-fx*.6)+'" stroke="#e53935" stroke-width=".4" stroke-linecap="round" fill="none"/>'+
+  '<ellipse cx="'+f(hx)+'" cy="'+f(hy)+'" rx="2.9" ry="2.4" transform="rotate('+f(an)+" "+f(hx)+" "+f(hy)+')" fill="'+col+'" stroke="'+dk+'" stroke-width=".55"/>';
+  [1,-1].forEach(function(g){var ex=hx+fx*.5-fy*g*1.15,ey=hy+fy*.5+fx*g*1.15;s+='<circle cx="'+f(ex)+'" cy="'+f(ey)+'" r=".85" fill="#fff" stroke="'+dk+'" stroke-width=".2"/><circle cx="'+f(ex+fx*.2)+'" cy="'+f(ey+fy*.2)+'" r=".45" fill="#111"/><circle cx="'+f(ex-.15)+'" cy="'+f(ey-.2)+'" r=".15" fill="#fff"/>'})}
+ return s}
+var SCN=0,FR={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]},PIP={1:[0,0,0,0,1,0,0,0,0],2:[1,0,0,0,0,0,0,0,1],3:[1,0,0,0,1,0,0,0,1],4:[1,0,1,0,0,0,1,0,1],5:[1,0,1,0,1,0,1,0,1],6:[1,0,1,1,0,1,1,0,1]};
+function buildCube(){var h="";for(var n=1;n<=6;n++){h+='<div class="cf f'+n+'">';PIP[n].forEach(function(v){h+='<i'+(v?"":' style="visibility:hidden"')+"></i>"});h+="</div>"}$("cube").innerHTML=h;setCube(1,0)}
+function setCube(n,spin){var c=$("cube");if(spin)SCN++;else SCN=0;var fx=FR[n][0]+720*SCN,fy=FR[n][1]+1080*SCN;
+ if(!spin){c.style.transition="none"}c.style.transform="rotateX(-20deg) rotateY(-28deg) rotateX("+fx+"deg) rotateY("+fy+"deg)";if(!spin){void c.offsetWidth;c.style.transition=""}}
+function tog3d(){$("board").classList.toggle("d3")}
+buildCube();
+</script>
+</body>
+</html>
